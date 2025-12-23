@@ -1,73 +1,32 @@
-{\rtf1\ansi\ansicpg1252\cocoartf2761
-\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\froman\fcharset0 Times-Roman;}
-{\colortbl;\red255\green255\blue255;\red0\green0\blue0;\red0\green0\blue255;\red109\green109\blue109;
-\red251\green0\blue7;\red15\green112\blue1;}
-{\*\expandedcolortbl;;\cssrgb\c0\c0\c0;\cssrgb\c0\c0\c100000;\cssrgb\c50196\c50196\c50196;
-\cssrgb\c100000\c0\c0;\cssrgb\c0\c50196\c0;}
-\margl1440\margr1440\vieww11520\viewh8400\viewkind0
-\deftab720
-\pard\pardeftab720\partightenfactor0
-
-\f0\fs32 \cf0 \expnd0\expndtw0\kerning0
-\
-
-\f1\fs25\fsmilli12667 \cf3 SELECT\cf0  \'a0\'a0\'a0\'a0\'a0
-\f0\fs32 \
-
-\f1\fs25\fsmilli12667 \'a0\'a0\'a0\'a0\'a0 Ek\cf4 .\cf0 carriermemid\cf4 ,
-\f0\fs32 \cf0 \
-
-\f1\fs25\fsmilli12667 \'a0\'a0\'a0 ek\cf4 .\cf0 programid\cf4 ,\cf0  \'a0
-\f0\fs32 \
-
-\f1\fs25\fsmilli12667 \'a0\'a0\'a0 ek\cf4 .\cf0 planid\cf4 ,\cf0 \'a0\'a0\'a0\'a0\'a0
-\f0\fs32 \
-
-\f1\fs25\fsmilli12667 \'a0\'a0\'a0 ek\cf4 .\cf0 segtype\cf4 ,\cf0 \'a0\'a0\'a0\'a0
-\f0\fs32 \
-
-\f1\fs25\fsmilli12667 \'a0\'a0\'a0 ec\cf4 .*\cf0 \'a0\'a0\'a0\'a0
-\f0\fs32 \
-
-\f1\fs25\fsmilli12667 \cf3 FROM\cf0  enrollcoverage ec\'a0\'a0\'a0\'a0
-\f0\fs32 \
-
-\f1\fs25\fsmilli12667 \cf4 INNER\cf0  \cf4 JOIN\cf0  enrollkeys ek \'a0
-\f0\fs32 \
-
-\f1\fs25\fsmilli12667 \'a0\'a0\'a0\'a0\'a0\'a0 \cf3 ON\cf0  ec\cf4 .\cf0 enrollid \cf4 =\cf0  ek\cf4 .\cf0 enrollid\'a0\'a0\'a0\'a0\'a0
-\f0\fs32 \
-
-\f1\fs25\fsmilli12667 \cf3 WHERE\cf0  ek\cf4 .\cf0 carriermemid \cf4 IN\cf3  \cf4 (\cf5 ''\cf4 )\cf0 \'a0\'a0\'a0\'a0
-\f0\fs32 \
-
-\f1\fs25\fsmilli12667 \'a0 \cf4 AND\cf0  ek\cf4 .\cf0 segtype \cf4 =\cf0  \cf5 'INT'\cf0 \'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0 \cf6 -- only INT
-\f0\fs32 \cf0 \
-
-\f1\fs25\fsmilli12667 \'a0 \cf4 AND\cf0  \cf4 NOT\cf3  \cf4 (\cf0 ek\cf4 .\cf0 termdate \cf4 <\cf0  ek\cf4 .\cf0 effdate\cf4 )\cf0 \'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0 \cf6 -- remove voided key segments\'a0\'a0\'a0
-\f0\fs32 \cf0 \
-
-\f1\fs25\fsmilli12667 \'a0 \cf4 AND\cf0  \cf4 NOT\cf3  \cf4 (\cf0 ec\cf4 .\cf0 termdate \cf4 <\cf0  ec\cf4 .\cf0 effdate\cf4 )\cf0 \'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0\'a0 \cf6 -- remove voided coverage segments\'a0\'a0\'a0\'a0
-\f0\fs32 \cf0 \
-
-\f1\fs25\fsmilli12667 \'a0 \'a0\'a0\'a0
-\f0\fs32 \
-
-\f1\fs25\fsmilli12667 \'a0\'a0\'a0\'a0\'a0
-\f0\fs32 \
-
-\f1\fs25\fsmilli12667 \'a0\'a0\'a0\'a0\'a0
-\f0\fs32 \
-
-\f1\fs25\fsmilli12667 \'a0\'a0\'a0 \cf4 AND\cf0  ec\cf4 .\cf0 effdate \cf4 >=\cf0  \cf5 '2025-01-01'
-\f0\fs32 \cf0 \
-
-\f1\fs25\fsmilli12667 \'a0 \cf4 AND\cf0  ec\cf4 .\cf0 effdate \cf4 <=\cf0  \cf5 '2025-12-31'\cf0 \'a0
-\f0\fs32 \
-
-\f1\fs25\fsmilli12667 \'a0 \cf4 AND\cf3  \cf4 (\cf0 ec\cf4 .\cf0 termdate \cf4 IS\cf0  \cf4 NULL\cf0  \cf4 OR\cf0  ec\cf4 .\cf0 termdate \cf4 <=\cf0  \cf5 '2025-12-31'\cf4 )\cf0 \'a0\'a0\'a0
-\f0\fs32 \
-
-\f1\fs25\fsmilli12667 \'a0\'a0\'a0\'a0\'a0
-\f0\fs32 \
-}
+SELECT 	
+    	
+    ek.programid, 	
+    ek.planid,	
+	ek.segtype,
+	ec.*
+FROM enrollcoverage ec	
+INNER JOIN enrollkeys ek 	
+       ON ec.enrollid = ek.enrollid	
+WHERE ek.carriermemid = '319310311002'	
+ORDER BY ec.termdate ASC;	
+	
+SELECT 	
+	Ek.carriermemid,
+    ek.programid, 	
+    ek.planid,	
+    ek.segtype,	
+    ec.*	
+FROM enrollcoverage ec	
+INNER JOIN enrollkeys ek 	
+       ON ec.enrollid = ek.enrollid	
+WHERE ek.carriermemid IN ('')	
+  AND ek.segtype = 'INT'                           -- only INT	
+  AND NOT (ek.termdate < ek.effdate)              -- remove voided key segments	
+  AND NOT (ec.termdate < ec.effdate)              -- remove voided coverage segments	
+  	
+	
+	
+    AND ec.effdate >= '2025-01-01'	
+  AND ec.effdate <= '2025-12-31'	
+  AND (ec.termdate IS NULL OR ec.termdate <= '2025-12-31')	
+	
